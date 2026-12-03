@@ -25,27 +25,21 @@ The project uses an n8n workflow to handle the invoice billing automation proces
 
 The exported workflow configuration is included in this repository for reference and reuse.
 
-Workflow file: "INVOICE BILLING AUTOMATION.json" (INVOICE%20BILLING%20AUTOMATION.json)
+## Project Screenshots
 
-Project Screenshots
+### 1. Invoice Automation Workflow
 
-1. Invoice Automation Workflow
+![Invoice Workflow](https://github.com/PraveenGithun-stack/N8N-INVOICE-automation/blob/main/Screenshot-invoice.png?raw=true)
 
-"View Full Screenshot" (Screenshot-invoice.png)
+### 2. Workflow Configuration
 
-""Invoice Automation Workflow" (Screenshot-invoice.png)" (Screenshot-invoice.png)
+![Workflow Configuration](https://github.com/PraveenGithun-stack/N8N-INVOICE-automation/blob/main/Screenshot-invoice2.png?raw=true)
 
-2. Workflow Configuration
+### 3. Generated Invoice
 
-"View Full Screenshot" (Screenshot-invoice2.png)
+![Invoice Preview](https://github.com/PraveenGithun-stack/N8N-INVOICE-automation/blob/main/invoice%20scrnshot.jpeg?raw=true)
 
-""Workflow Configuration" (Screenshot-invoice2.png)" (Screenshot-invoice2.png)
 
-3. Invoice Output
-
-"View Full Screenshot" (invoice%20scrnshot.jpeg)
-
-""Invoice Output" (invoice%20scrnshot.jpeg)" (invoice%20scrnshot.jpeg)
 
 Repository Structure
 
