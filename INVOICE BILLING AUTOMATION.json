@@ -1,0 +1,178 @@
+{
+  "name": "INVOICE BILLING AUTOMATION",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Last entry\nconst items = $input.all();\n\n\nreturn items.length > 0\n\n  ? [items[items.length - 1]]\n\n  : [];"
+      },
+      "id": "76277f8b-5d73-49d0-8f9f-f2316663fd63",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Client Name: {{ $json.Name }}\nClient Email: {{ $json.Gmail }}\nService description: {{ $json.designition }}\nHourly compensation: {{ $json.description }}\nTotal hours: {{ $json.hours }}",
+        "options": {
+          "systemMessage": "Use the details provided to create an invoice in HTML format. Do not add any other description. Add a GST of 18% on every invoice amount."
+        }
+      },
+      "id": "f9222b8b-fa5b-46e2-9a51-aa167e135112",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "82b3fd9e-3a0c-48fc-9feb-ebe3703f3798",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        256
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript').item.json.Gmail }}",
+        "subject": "=INVOICE DETAILS FROM AI TOOLS",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        16
+      ],
+      "id": "dba433a3-49fd-458d-9213-7e8c757d7d3c",
+      "name": "Send a message",
+      "webhookId": "43902479-e814-45ca-b583-f402de5bf4b0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2u2Y2TyIySkGtoWv",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1owjxtuatbKoEan9rYgXP5RAwR3su_DrsAOndXf9hMhk",
+          "mode": "list",
+          "cachedResultName": "invoice creation deatilsName",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1owjxtuatbKoEan9rYgXP5RAwR3su_DrsAOndXf9hMhk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1owjxtuatbKoEan9rYgXP5RAwR3su_DrsAOndXf9hMhk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        64
+      ],
+      "id": "16c8ffb3-30de-42d9-aa1c-0936412879c4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iLmsIufHm1a9yQT1",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3c03005d-a98b-42e8-923c-d7d6236984cb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6753f08c9d11813ff175b65e51762ef1776c0fef0c3d4a607c069ed9df0f839a"
+  },
+  "nodeGroups": [],
+  "id": "2LuFewDibhxNdK1w",
+  "tags": []
+}
